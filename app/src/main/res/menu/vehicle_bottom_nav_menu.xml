@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/vehicleHomeFragment"
+        android:icon="@drawable/ic_car_nav_modern"
+        android:title="Araçlar" />
+    <item
+        android:id="@+id/vehicleMaintenanceFragment"
+        android:icon="@drawable/ic_restore_modern"
+        android:title="Bakımlar" />
+    <item
+        android:id="@+id/vehicleExpenseFragment"
+        android:icon="@drawable/ic_expense_trending"
+        android:title="Giderler" />
+    <item
+        android:id="@+id/vehicleSummaryFragment"
+        android:icon="@drawable/ic_summary_modern"
+        android:title="Özet" />
+    <item
+        android:id="@+id/vehicleServiceFragment"
+        android:icon="@drawable/ic_upcoming"
+        android:title="Hatırlatıcılar" />
+</menu>

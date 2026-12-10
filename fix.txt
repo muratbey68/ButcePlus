@@ -1,0 +1,692 @@
+package com.example.zamanlayici
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.res.Configuration
+import android.graphics.Color
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.zamanlayici.databinding.FragmentMonthlySummaryBinding
+import com.example.zamanlayici.databinding.RecyclerviewItemBinding
+import com.github.mikephil.charting.charts.BarChart
+import com.github.mikephil.charting.charts.PieChart
+import com.github.mikephil.charting.components.XAxis
+import com.github.mikephil.charting.data.*
+import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
+import com.github.mikephil.charting.highlight.Highlight
+import com.github.mikephil.charting.listener.OnChartValueSelectedListener
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayoutMediator
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import java.text.NumberFormat
+import java.text.SimpleDateFormat
+import java.util.*
+import javax.inject.Inject
+import kotlin.math.abs
+
+@AndroidEntryPoint
+class MonthlySummaryFragment : Fragment() {
+
+    private var _binding: FragmentMonthlySummaryBinding? = null
+    private val binding get() = _binding!!
+
+    private val paymentViewModel: PaymentViewModel by viewModels()
+    private val incomeViewModel: IncomeViewModel by viewModels()
+    private val sharedViewModel: SharedViewModel by activityViewModels()
+
+    @Inject
+    lateinit var syncManager: SyncManager
+
+    private lateinit var bottomSheetBehavior: BottomSheetBehavior<View>
+    private lateinit var detailAdapter: DetailAdapter
+    private lateinit var legendAdapter: LegendAdapter
+    private lateinit var pdfReportManager: PdfReportManager
+
+    private val calendar: Calendar = Calendar.getInstance()
+    private val monthYearFormat = SimpleDateFormat("MMMM yyyy", Locale("tr"))
+    private var allMonthlyPayments: List<Payment> = emptyList()
+    private var allMonthlyIncomes: List<Income> = emptyList()
+
+    private var currentPieChart: PieChart? = null
+    private var currentBarChart: BarChart? = null
+
+    private var downX = 0f
+    private var downY = 0f
+    private val SWIPE_THRESHOLD = 15f
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentMonthlySummaryBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        pdfReportManager = PdfReportManager(requireContext())
+        
+        setupFilterTabs()
+        setupBottomSheet()
+        setupLegendRecyclerView()
+        setupViewPager()
+        setupListeners()
+        
+        paymentViewModel.filterMode.observe(viewLifecycleOwner) {
+            updateUIForCurrentMonth()
+        }
+        
+        sharedViewModel.memberMap.observe(viewLifecycleOwner) { map ->
+            detailAdapter.setMemberMap(map)
+        }
+        
+        playChartHintAnimation()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val householdId = requireActivity().getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE)
+            .getString(Constants.KEY_HOUSEHOLD_ID, null)
+        if (!householdId.isNullOrEmpty()) {
+            val totalTab = binding.tabLayoutFilter.getTabAt(2)
+            totalTab?.select()
+            paymentViewModel.setFilterMode(FilterMode.ALL)
+        }
+    }
+
+    private fun setupFilterTabs() {
+        val householdId = requireActivity().getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE)
+            .getString(Constants.KEY_HOUSEHOLD_ID, null)
+
+        if (!householdId.isNullOrEmpty()) {
+            binding.tabLayoutFilter.visibility = View.VISIBLE
+            binding.tabLayoutFilter.clearOnTabSelectedListeners()
+            binding.tabLayoutFilter.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+                override fun onTabSelected(tab: TabLayout.Tab?) {
+                    val mode = when(tab?.position) {
+                        0 -> FilterMode.PERSONAL
+                        1 -> FilterMode.HOUSEHOLD
+                        2 -> FilterMode.ALL
+                        else -> FilterMode.PERSONAL
+                    }
+                    paymentViewModel.setFilterMode(mode)
+                }
+                override fun onTabUnselected(tab: TabLayout.Tab?) {}
+                override fun onTabReselected(tab: TabLayout.Tab?) {}
+            })
+            
+            val totalTab = binding.tabLayoutFilter.getTabAt(2)
+            totalTab?.select()
+            paymentViewModel.setFilterMode(FilterMode.ALL)
+        } else {
+            binding.tabLayoutFilter.visibility = View.GONE
+            paymentViewModel.setFilterMode(FilterMode.PERSONAL)
+        }
+    }
+
+    private fun setupViewPager() {
+        binding.viewPagerCharts.adapter = ChartPagerAdapter()
+        // TabLayout removed
+    }
+
+    private fun playChartHintAnimation() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            delay(2000)
+            if (_binding != null) {
+                binding.viewPagerCharts.setCurrentItem(1, true)
+                delay(2000)
+                if (_binding != null) {
+                    binding.viewPagerCharts.setCurrentItem(0, true)
+                }
+            }
+        }
+    }
+
+    private fun setupLegendRecyclerView() {
+        binding.rvChartLegend.layoutManager = LinearLayoutManager(requireContext())
+        legendAdapter = LegendAdapter()
+        binding.rvChartLegend.adapter = legendAdapter
+    }
+
+    private fun setupBottomSheet() {
+        val bottomSheet = binding.bottomSheet
+        bottomSheetBehavior = BottomSheetBehavior.from(bottomSheet)
+        bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
+
+        binding.rvDetails.layoutManager = LinearLayoutManager(requireContext())
+        detailAdapter = DetailAdapter(sharedViewModel, viewLifecycleOwner)
+        binding.rvDetails.adapter = detailAdapter
+    }
+
+    private fun setupListeners() {
+        binding.btnPrevMonth.setOnClickListener {
+            calendar.add(Calendar.MONTH, -1)
+            bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
+            updateUIForCurrentMonth()
+        }
+        binding.btnNextMonth.setOnClickListener {
+            calendar.add(Calendar.MONTH, 1)
+            bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
+            updateUIForCurrentMonth()
+        }
+        
+        binding.btnShowDetails.setOnClickListener {
+            showAllDetails()
+        }
+
+        binding.btnGenerateReport.setOnClickListener {
+            val currentMode = paymentViewModel.filterMode.value ?: FilterMode.PERSONAL
+            val memberMap = mutableMapOf<String, String>()
+            sharedViewModel.householdMembers.value?.forEach { member ->
+                val uid = member["uid"] as? String
+                val name = member["name"] as? String
+                if (uid != null && name != null) {
+                    memberMap[uid] = name
+                }
+            }
+
+            viewLifecycleOwner.lifecycleScope.launch {
+                val hName = if (currentMode != FilterMode.PERSONAL) {
+                    syncManager.getHouseholdName() ?: "Aile Grubu"
+                } else "Bireysel"
+
+                pdfReportManager.generateMonthlyReport(
+                    monthYear = binding.tvMonthName.text.toString(),
+                    reportTimeMillis = calendar.timeInMillis, totalIncome = binding.tvTotalIncome.text.toString(), totalExpense = binding.tvTotalAmount.text.toString(), balance = binding.tvRemainingBalance.text.toString(),
+                    payments = allMonthlyPayments, incomes = allMonthlyIncomes,
+                    filterMode = currentMode,
+                    members = memberMap,
+                    householdName = hName
+                )
+            }
+        }
+    }
+
+    private fun showAllDetails() {
+        binding.tvDetailTitle.text = "${monthYearFormat.format(calendar.time)} - Tüm Ýþlemler"
+        val mode = paymentViewModel.filterMode.value ?: FilterMode.PERSONAL
+        detailAdapter.setPayments(allMonthlyPayments, allMonthlyIncomes, mode)
+        bottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
+    }
+
+    private fun showDetailsForCategory(category: String) {
+        val filteredPayments = allMonthlyPayments.filter { it.category == category }
+        binding.tvDetailTitle.text = "$category - Detaylar"
+        val mode = paymentViewModel.filterMode.value ?: FilterMode.PERSONAL
+        detailAdapter.setPayments(filteredPayments, emptyList(), mode)
+        bottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
+    }
+
+    private fun updateUIForCurrentMonth() {
+        binding.tvMonthName.text = monthYearFormat.format(calendar.time)
+
+        val monthStart = calendar.clone() as Calendar
+        monthStart.set(Calendar.DAY_OF_MONTH, 1)
+        monthStart.set(Calendar.HOUR_OF_DAY, 0)
+        monthStart.set(Calendar.MINUTE, 0)
+        monthStart.set(Calendar.SECOND, 0)
+
+        val monthEnd = calendar.clone() as Calendar
+        monthEnd.set(Calendar.DAY_OF_MONTH, calendar.getActualMaximum(Calendar.DAY_OF_MONTH))
+        monthEnd.set(Calendar.HOUR_OF_DAY, 23)
+        monthEnd.set(Calendar.MINUTE, 59)
+        monthEnd.set(Calendar.SECOND, 59)
+
+        val mode = paymentViewModel.filterMode.value ?: FilterMode.PERSONAL
+        
+        // Ödemeleri ve gelirleri getir
+        paymentViewModel.getPaymentsBetweenDates(monthStart.timeInMillis, monthEnd.timeInMillis, mode)
+            .observe(viewLifecycleOwner) { payments ->
+                allMonthlyPayments = payments
+                updateTotalDisplay()
+                updateCharts(payments)
+                binding.btnShowDetails.isEnabled = (payments.isNotEmpty() || allMonthlyIncomes.isNotEmpty())
+                binding.btnGenerateReport.isEnabled = payments.isNotEmpty()
+            }
+
+        incomeViewModel.allIncomes.observe(viewLifecycleOwner) { incomes ->
+            allMonthlyIncomes = when (mode) {
+                FilterMode.PERSONAL -> incomes.filter { !it.isShared }
+                FilterMode.HOUSEHOLD -> incomes.filter { it.isShared }
+                FilterMode.ALL -> incomes
+            }
+            updateTotalDisplay()
+            binding.btnShowDetails.isEnabled = (allMonthlyPayments.isNotEmpty() || allMonthlyIncomes.isNotEmpty())
+        }
+    }
+
+    private fun updateTotalDisplay() {
+        val totalPayment = allMonthlyPayments.sumOf { it.amount }
+        val totalIncome = allMonthlyIncomes.sumOf { it.amount }
+        val balance = totalIncome - totalPayment
+        
+        val currencyFormat = NumberFormat.getInstance(Locale("tr", "TR")).apply {
+            minimumFractionDigits = 2
+            maximumFractionDigits = 2
+        }
+        
+        // Yeni alanlarý doldur
+        binding.tvTotalIncome.text = "${currencyFormat.format(totalIncome)} ?"
+        binding.tvTotalAmount.text = "${currencyFormat.format(totalPayment)} ?"
+        binding.tvRemainingBalance.text = "${currencyFormat.format(balance)} ?"
+        
+        // Bakiyenin rengini duruma göre ayarla (Negatifse kýrmýzý, pozitifse yeþil/normal)
+        val isDarkMode = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
+        if (balance < 0) {
+            binding.tvRemainingBalance.setTextColor(if (isDarkMode) Color.parseColor("#EF9A9A") else Color.parseColor("#F44336"))
+        } else {
+            binding.tvRemainingBalance.setTextColor(if (isDarkMode) Color.parseColor("#A5D6A7") else ContextCompat.getColor(requireContext(), R.color.primary))
+        }
+    }
+
+    private fun updateCharts(payments: List<Payment>) {
+        if (payments.isEmpty()) {
+            currentPieChart?.clear()
+            currentPieChart?.setNoDataText("Bu ay için ödeme kaydý bulunamadý.")
+            currentBarChart?.clear()
+            currentBarChart?.setNoDataText("Bu ay için ödeme kaydý bulunamadý.")
+            legendAdapter.setData(emptyList())
+            return
+        }
+
+        val totalAmount = payments.sumOf { it.amount }
+        val groupedByCategory = payments.groupBy { it.category }.mapValues { it.value.sumOf { p -> p.amount } }
+
+        val colors = getChartColors()
+        val legendItems = ArrayList<LegendItem>()
+        var index = 0
+        for ((category, amount) in groupedByCategory) {
+            val color = colors[index % colors.size]
+            val percentage = (amount / totalAmount * 100).toFloat()
+            legendItems.add(LegendItem(category, "(%.1f%%)".format(percentage), color))
+            index++
+        }
+        legendAdapter.setData(legendItems)
+
+        currentPieChart?.let { chart ->
+            val entries = groupedByCategory.map { PieEntry(it.value.toFloat(), it.key) }
+            val dataSet = PieDataSet(entries, "").apply {
+                this.colors = colors
+                setDrawValues(false)
+                sliceSpace = 3f
+            }
+            chart.data = PieData(dataSet)
+            stylePieChart(chart)
+            chart.invalidate()
+        }
+
+        currentBarChart?.let { chart ->
+            val categoriesList = groupedByCategory.keys.toList()
+            val entries = categoriesList.indices.map { i -> 
+                BarEntry(i.toFloat(), groupedByCategory[categoriesList[i]]!!.toFloat()) 
+            }
+            val dataSet = BarDataSet(entries, "Harcamalar").apply {
+                this.colors = colors
+                setDrawValues(false)
+            }
+            chart.data = BarData(dataSet)
+            styleBarChart(chart, categoriesList)
+            chart.invalidate()
+        }
+    }
+
+    private fun getChartColors(): List<Int> {
+        return listOf(
+            ContextCompat.getColor(requireContext(), R.color.primary),
+            Color.parseColor("#FF7043"), Color.parseColor("#26A69A"),
+            Color.parseColor("#5C6BC0"), Color.parseColor("#EC407A"),
+            Color.parseColor("#FFEE58"), Color.parseColor("#8D6E63"),
+            Color.parseColor("#78909C"), Color.parseColor("#FFCA28"),
+            Color.parseColor("#9CCC65"), Color.parseColor("#26C6DA"),
+            Color.parseColor("#BDBDBD")
+        )
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private fun stylePieChart(chart: PieChart) {
+        val labelColor = if (isDarkMode()) Color.WHITE else Color.BLACK
+        chart.description.isEnabled = false
+        chart.legend.isEnabled = false
+        chart.isDrawHoleEnabled = true
+        chart.setHoleColor(Color.TRANSPARENT)
+        chart.setEntryLabelColor(labelColor)
+        chart.setEntryLabelTextSize(10f)
+        chart.setNoDataText("Bu ay için ödeme kaydý bulunamadý.")
+        chart.setNoDataTextColor(ContextCompat.getColor(requireContext(), R.color.primary))
+        chart.animateY(1000)
+
+        chart.setOnTouchListener { v, event ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    v.parent.requestDisallowInterceptTouchEvent(true)
+                    downX = event.x
+                    downY = event.y
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    if (abs(event.x - downX) > abs(event.y - downY)) {
+                        v.parent.requestDisallowInterceptTouchEvent(false)
+                    }
+                }
+                MotionEvent.ACTION_UP -> {
+                    val upX = event.x
+                    val upY = event.y
+                    if (abs(upX - downX) < SWIPE_THRESHOLD && abs(upY - downY) < SWIPE_THRESHOLD) {
+                        return@setOnTouchListener false
+                    }
+                    return@setOnTouchListener true
+                }
+            }
+            false
+        }
+
+        chart.setOnChartValueSelectedListener(object : OnChartValueSelectedListener {
+            override fun onValueSelected(e: Entry?, h: Highlight?) {
+                if (e is PieEntry) showDetailsForCategory(e.label)
+            } override fun onNothingSelected() {}
+        })
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private fun styleBarChart(chart: BarChart, categories: List<String>) {
+        val textColor = if (isDarkMode()) Color.WHITE else Color.BLACK
+        chart.description.isEnabled = false
+        chart.legend.isEnabled = false
+        chart.setNoDataText("Bu ay için ödeme kaydý bulunamadý.")
+        chart.setNoDataTextColor(ContextCompat.getColor(requireContext(), R.color.primary))
+        chart.animateY(1000)
+
+        chart.xAxis.apply {
+            valueFormatter = IndexAxisValueFormatter(categories)
+            position = XAxis.XAxisPosition.BOTTOM
+            granularity = 1f
+            setDrawGridLines(false)
+            this.textColor = textColor
+            labelRotationAngle = -45f
+        }
+        chart.axisLeft.textColor = textColor
+        chart.axisRight.isEnabled = false
+
+        chart.setOnTouchListener { v, event ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    v.parent.requestDisallowInterceptTouchEvent(true)
+                    downX = event.x
+                    downY = event.y
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    if (abs(event.x - downX) > abs(event.y - downY)) {
+                        v.parent.requestDisallowInterceptTouchEvent(false)
+                    }
+                }
+                MotionEvent.ACTION_UP -> {
+                    val upX = event.x
+                    val upY = event.y
+                    if (abs(upX - downX) < SWIPE_THRESHOLD && abs(upY - downY) < SWIPE_THRESHOLD) {
+                        return@setOnTouchListener false
+                    }
+                    return@setOnTouchListener true
+                }
+            }
+            false
+        }
+
+        chart.setOnChartValueSelectedListener(object : OnChartValueSelectedListener {
+            override fun onValueSelected(e: Entry?, h: Highlight?) {
+                val index = e?.x?.toInt() ?: -1
+                if (index != -1 && index in categories.indices) showDetailsForCategory(categories[index])
+            } override fun onNothingSelected() {}
+        })
+    }
+
+    private fun isDarkMode(): Boolean {
+        return (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+    }
+
+    private inner class ChartPagerAdapter : RecyclerView.Adapter<ChartPagerAdapter.ViewHolder>() {
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+            val view = LayoutInflater.from(parent.context).inflate(R.layout.item_pager_chart, parent, false)
+            return ViewHolder(view)
+        }
+        override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+            if (position == 0) {
+                holder.pieChart.visibility = View.VISIBLE
+                // holder.barChart.visibility = View.GONE
+                currentPieChart = holder.pieChart
+                stylePieChart(holder.pieChart)
+            } else {
+                holder.pieChart.visibility = View.GONE
+                // holder.barChart.visibility = View.VISIBLE
+                // currentBarChart = holder.barChart
+                 }
+                
+            }
+            updateCharts(allMonthlyPayments)
+        }
+        override fun getItemCount(): Int = 2
+        inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+            val pieChart: PieChart = view.findViewById(R.id.item_pie_chart)
+            // barChart removed
+        }
+    }
+
+    private class LegendAdapter : RecyclerView.Adapter<LegendAdapter.ViewHolder>() {
+        private var items: List<LegendItem> = emptyList()
+        @SuppressLint("NotifyDataSetChanged")
+        fun setData(newItems: List<LegendItem>) {
+            items = newItems
+            notifyDataSetChanged()
+        }
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+            val view = LayoutInflater.from(parent.context).inflate(R.layout.item_chart_legend, parent, false)
+            return ViewHolder(view)
+        }
+        override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+            val item = items[position]
+            holder.colorView.setBackgroundColor(item.color)
+            holder.tvCategory.text = item.category
+            holder.tvPercentage.text = item.percentage
+        }
+        override fun getItemCount() = items.size
+        class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+            val colorView: View = view.findViewById(R.id.view_color_indicator)
+            val tvCategory: TextView = view.findViewById(R.id.tv_legend_category)
+            val tvPercentage: TextView = view.findViewById(R.id.tv_legend_percentage)
+        }
+    }
+
+    private data class LegendItem(val category: String, val percentage: String, val color: Int)
+
+    private class DetailAdapter(private val sharedViewModel: SharedViewModel, private val lifecycleOwner: androidx.lifecycle.LifecycleOwner) : RecyclerView.Adapter<DetailAdapter.ViewHolder>() {
+        private var displayItems: List<Any> = emptyList() // Payment or Income
+        private var currentFilterMode: FilterMode = FilterMode.PERSONAL
+        private var memberMap: Map<String, String> = emptyMap()
+        private val dateTimeFormat = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
+
+        @SuppressLint("NotifyDataSetChanged")
+        fun setPayments(newPayments: List<Payment>, newIncomes: List<Income>, filterMode: FilterMode) {
+            displayItems = newIncomes + newPayments
+            currentFilterMode = filterMode
+            notifyDataSetChanged()
+        }
+
+        @SuppressLint("NotifyDataSetChanged")
+        fun setMemberMap(map: Map<String, String>) {
+            this.memberMap = map
+            notifyDataSetChanged()
+        }
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+            val binding = RecyclerviewItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+            return ViewHolder(binding)
+        }
+        override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+            val item = displayItems[position]
+            val context = holder.itemView.context
+            val isDarkMode = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+            val currencyFormat = NumberFormat.getInstance(Locale("tr", "TR")).apply {
+                minimumFractionDigits = 2
+                maximumFractionDigits = 2
+            }
+
+            if (item is Income) {
+                if (currentFilterMode == FilterMode.ALL) {
+                    val typeTag = if (item.isShared) " (Aile Grubu)" else " (Kiþisel)"
+                    holder.binding.paymentName.text = "${item.name}$typeTag"
+                } else {
+                    holder.binding.paymentName.text = item.name
+                }
+                holder.binding.paymentDate.text = "Gelir Türü: ${item.category}"
+                holder.binding.tvCategoryIcon.text = "??"
+                holder.binding.paymentDate.text = "Gelir Türü: ${item.category}"
+                if (!item.createdBy.isNullOrEmpty() && (item.isShared || currentFilterMode != FilterMode.PERSONAL)) {
+                    val name = memberMap[item.createdBy]
+                    holder.binding.tvCreatedBy.text = "Oluþturan: ${name ?: item.createdBy}"
+                    holder.binding.tvCreatedBy.visibility = View.VISIBLE
+                } else {
+                    holder.binding.tvCreatedBy.visibility = View.GONE
+                }
+                
+                holder.binding.tvRemainingTime.text = if (item.dayOfMonth > 0) "Gelir Günü: Ayýn ${item.dayOfMonth}. günü" else "Tarih Belirtilmedi"
+                holder.binding.tvRemainingTime.setTextColor(ContextCompat.getColor(context, R.color.primary))
+                holder.binding.tvRemainingTime.visibility = View.VISIBLE
+                
+                val symbol = sharedViewModel.getCurrencySymbol(item.currencyCode)
+                holder.binding.paymentAmount.text = "${currencyFormat.format(item.amount)} $symbol"
+                
+                val isHouseholdMode = memberMap.isNotEmpty()
+                if (isHouseholdMode && !item.createdBy.isNullOrEmpty()) {
+                    holder.binding.viewCategoryBg.background.setTint(UserColorManager.getUserColor(item.createdBy))
+                } else {
+                    holder.binding.viewCategoryBg.background.setTint(Color.parseColor("#4CAF50"))
+                }
+                
+                val userBgColor = if (isHouseholdMode && !item.createdBy.isNullOrEmpty()) {
+                    UserColorManager.getUserBackgroundColor(item.createdBy, isDarkMode)
+                } else {
+                    if (isDarkMode) Color.parseColor("#1E1E1E") else Color.WHITE
+                }
+                holder.binding.itemCardView.setCardBackgroundColor(userBgColor)
+            } 
+            else if (item is Payment) {
+                val payment = item
+                if (currentFilterMode == FilterMode.ALL) {
+                    val typeTag = if (payment.isShared) " (Aile Grubu)" else " (Kiþisel)"
+                    holder.binding.paymentName.text = "${payment.name}$typeTag"
+                } else {
+                    holder.binding.paymentName.text = payment.name
+                }
+                
+                holder.binding.tvCategoryIcon.text = when(payment.category) {
+                    "Kira-Aidat" -> "??"
+                    "Fatura" -> "??"
+                    "Eðitim" -> "??"
+                    "Kredi-Kredi Kartý", "Kredi-Kredi K." -> "??"
+                    "Abonelik" -> "??"
+                    else -> "??"
+                }
+
+                if (!payment.createdBy.isNullOrEmpty() && (payment.isShared || currentFilterMode != FilterMode.PERSONAL)) {
+                    val creatorName = memberMap[payment.createdBy]
+                    holder.binding.tvCreatedBy.text = "Oluþturan: ${creatorName ?: payment.createdBy}"
+                    holder.binding.tvCreatedBy.visibility = View.VISIBLE
+                    
+                    holder.binding.tvCreatedAt.text = "Oluþturma Tarihi: ${dateTimeFormat.format(Date(payment.createdAt))}"
+                    holder.binding.tvCreatedAt.visibility = View.VISIBLE
+                } else {
+                    holder.binding.tvCreatedBy.visibility = View.GONE
+                    holder.binding.tvCreatedAt.visibility = View.GONE
+                }
+
+                if (payment.isDeleted && payment.completionDate != null) {
+                    val compDateStr = dateTimeFormat.format(Date(payment.completionDate!!))
+                    holder.binding.tvRemainingTime.text = "Durum: Ödendi ($compDateStr)"
+                    holder.binding.tvRemainingTime.setTextColor(Color.parseColor("#4CAF50"))
+                } else {
+                    val today = Calendar.getInstance().apply {
+                        set(Calendar.HOUR_OF_DAY, 0)
+                        set(Calendar.MINUTE, 0)
+                        set(Calendar.SECOND, 0)
+                        set(Calendar.MILLISECOND, 0)
+                    }.timeInMillis
+                    
+                    val paymentDay = Calendar.getInstance().apply {
+                        timeInMillis = payment.paymentDate
+                        set(Calendar.HOUR_OF_DAY, 0)
+                        set(Calendar.MINUTE, 0)
+                        set(Calendar.SECOND, 0)
+                        set(Calendar.MILLISECOND, 0)
+                    }.timeInMillis
+                    
+                    val diff = paymentDay - today
+                    val days = (diff / (24 * 60 * 60 * 1000)).toInt()
+                    
+                    holder.binding.tvRemainingTime.text = when {
+                        days > 0 -> "Durum: $days gün kaldý"
+                        days == 0 -> "Durum: Bugün son gün!"
+                        else -> "Durum: ${abs(days)} gün geçti"
+                    }
+                    holder.binding.tvRemainingTime.setTextColor(if (days < 0) Color.RED else Color.parseColor("#FF9800"))
+                }
+                holder.binding.tvRemainingTime.visibility = View.VISIBLE
+
+                val symbol = sharedViewModel.getCurrencySymbol(payment.currencyCode)
+                val originalAmount = "${currencyFormat.format(payment.amount)} $symbol"
+                holder.binding.paymentAmount.text = originalAmount
+                holder.binding.paymentDate.text = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date(payment.paymentDate))
+
+                val isHouseholdMode = memberMap.isNotEmpty()
+                
+                if (isHouseholdMode && !payment.createdBy.isNullOrEmpty()) {
+                    holder.binding.viewCategoryBg.background.setTint(UserColorManager.getUserColor(payment.createdBy))
+                } else {
+                    val color = when(payment.category) {
+                        "Kira-Aidat" -> Color.parseColor("#2196F3")
+                        "Fatura" -> Color.parseColor("#4CAF50")
+                        "Eðitim" -> Color.parseColor("#FF9800")
+                        "Kredi-Kredi Kartý", "Kredi-Kredi K." -> Color.parseColor("#E91E63")
+                        "Abonelik" -> Color.parseColor("#9C27B0")
+                        else -> Color.parseColor("#9E9E9E")
+                    }
+                    holder.binding.viewCategoryBg.background.setTint(color)
+                }
+                
+                val userBgColor = if (isHouseholdMode && !payment.createdBy.isNullOrEmpty()) {
+                    UserColorManager.getUserBackgroundColor(payment.createdBy, isDarkMode)
+                } else {
+                    if (isDarkMode) Color.parseColor("#1E1E1E") else Color.WHITE
+                }
+                holder.binding.itemCardView.setCardBackgroundColor(userBgColor)
+            }
+
+            if (isDarkMode) {
+                holder.binding.paymentName.setTextColor(Color.WHITE)
+            } else {
+                holder.binding.paymentName.setTextColor(Color.BLACK)
+            }
+        }
+        override fun getItemCount() = displayItems.size
+        class ViewHolder(val binding: RecyclerviewItemBinding) : RecyclerView.ViewHolder(binding.root)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}
+
+

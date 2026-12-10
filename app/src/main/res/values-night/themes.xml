@@ -1,0 +1,40 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme for Dark Mode. -->
+    <style name="Base.Theme.Zamanlayici" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Karanlık modda vurgu rengini görünür bir ton yapalım -->
+        <item name="colorPrimary">#59D5F8</item>
+        <item name="colorOnPrimary">#000000</item>
+
+        <item name="android:colorBackground">#191C1D</item>
+        <item name="android:windowBackground">#191C1D</item>
+        <item name="android:colorBackgroundCacheHint">#191C1D</item>
+        <item name="colorSurface">#191C1D</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+
+        <!-- Üst bordür için daha koyu bir ton -->
+        <item name="colorSurfaceVariant">#0D1011</item>
+        <item name="colorOnSurfaceVariant">#FFFFFF</item>
+
+        <item name="android:statusBarColor">#0D1011</item>
+        <item name="android:navigationBarColor">#191C1D</item>
+
+        <!-- Custom Attributes for Toolbar/Drawer (Hata buradaydı, gece modunda eksikti) -->
+        <item name="topBarBackground">?attr/colorPrimary</item>
+        <item name="topBarContentColor">?attr/colorOnPrimary</item>
+        <item name="drawerHeaderBackground">?attr/colorPrimary</item>
+        <item name="drawerHeaderContentColor">?attr/colorOnPrimary</item>
+
+        <!-- Hamburger menü butonu (3 çizgi) rengini siyah yapmak için -->
+        <item name="drawerArrowStyle">@style/DrawerArrowStyle.Dark</item>
+
+        <!-- Karşılaştırma Kart Renkleri (Gece Modu İçin Yumuşak Tonlar) -->
+        <item name="comparisonCard1Background">#1E2A3A</item>
+        <item name="comparisonCard2Background">#1A2E1F</item>
+        <item name="comparisonCard1Text">#90CAF9</item>
+        <item name="comparisonCard2Text">#A5D6A7</item>
+    </style>
+
+    <style name="DrawerArrowStyle.Dark" parent="@style/Widget.AppCompat.DrawerArrowToggle">
+        <item name="color">#000000</item>
+    </style>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph_vehicles"
+    app:startDestination="@id/vehicleHomeFragment">
+
+    <fragment
+        android:id="@+id/vehicleHomeFragment"
+        android:name="com.my.butceyonetimi.VehicleHomeFragment"
+        android:label="Araç Yönetimi"
+        tools:layout="@layout/fragment_vehicle_home" />
+
+    <fragment
+        android:id="@+id/vehicleMaintenanceFragment"
+        android:name="com.my.butceyonetimi.VehicleMaintenanceFragment"
+        android:label="Bakımlar"
+        tools:layout="@layout/fragment_vehicle_maintenance" />
+
+    <fragment
+        android:id="@+id/vehicleExpenseFragment"
+        android:name="com.my.butceyonetimi.VehicleExpenseFragment"
+        android:label="Araç Giderleri"
+        tools:layout="@layout/fragment_vehicle_expense" />
+
+    <fragment
+        android:id="@+id/vehicleServiceFragment"
+        android:name="com.my.butceyonetimi.VehicleServiceFragment"
+        android:label="Hatırlatıcılar"
+        tools:layout="@layout/fragment_vehicle_service" />
+
+    <fragment
+        android:id="@+id/vehicleSummaryFragment"
+        android:name="com.my.butceyonetimi.VehicleSummaryFragment"
+        android:label="Araç Özeti"
+        tools:layout="@layout/fragment_vehicle_summary" />
+
+</navigation>

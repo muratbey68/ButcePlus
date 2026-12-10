@@ -1,0 +1,645 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cv_vehicle_icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="8dp"
+            app:cardBackgroundColor="@color/primary"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
+
+            <TextView
+                android:id="@+id/tv_vehicle_detail_emoji"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="🚗"
+                android:textSize="20sp" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tv_vehicle_detail_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+            android:textStyle="bold"
+            tools:text="Beyaz Melek" />
+
+        <TextView
+            android:id="@+id/tv_vehicle_detail_plate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+            android:textColor="?android:attr/textColorSecondary"
+            tools:text="34 ABC 123" />
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="12dp"
+            android:fadeScrollbars="false"
+            android:scrollbarStyle="outsideOverlay"
+            android:scrollbars="vertical">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <!-- Marka Model -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_car_nav_modern"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_brand_model"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Marka/Model: Volkswagen Golf" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1" />
+
+                    <!-- Güncel KM -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_speedometer_modern"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_mileage"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Güncel KM: 125.000 KM" />
+                    </LinearLayout>
+
+                    <!-- Yakıt Tipi -->
+                    <View
+                        android:id="@+id/divider_fuel"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/layout_vehicle_detail_fuel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_fuel_pump"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_fuel_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Yakıt Tipi: Benzin" />
+                    </LinearLayout>
+
+                    <!-- Araç Alış Bedeli -->
+                    <View
+                        android:id="@+id/divider_purchase_price"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/layout_vehicle_detail_purchase_price"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_summary_modern"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_purchase_price"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Alış Bedeli: 500.000,00 ₺" />
+                    </LinearLayout>
+
+                    <!-- Şase No -->
+                    <View
+                        android:id="@+id/divider_chassis"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/layout_vehicle_detail_chassis"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_info_modern"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_chassis"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Şase No: 123456789" />
+                    </LinearLayout>
+
+                    <!-- Motor No -->
+                    <View
+                        android:id="@+id/divider_engine"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/layout_vehicle_detail_engine"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_engine"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_engine"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Motor No: 987654321" />
+                    </LinearLayout>
+
+                    <!-- Tescil Tarihi -->
+                    <View
+                        android:id="@+id/divider_reg_date"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/layout_vehicle_detail_reg_date"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_assignment_modern"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_reg_date"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Tescil Tarihi: 01/01/2023" />
+                    </LinearLayout>
+
+                    <!-- Tescil Seri No -->
+                    <View
+                        android:id="@+id/divider_reg_series"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/layout_vehicle_detail_reg_series"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_tag_modern"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_reg_series"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Tescil Seri No: AB123456" />
+                    </LinearLayout>
+
+                    <!-- Sigorta -->
+                    <View
+                        android:id="@+id/divider_insurance"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/layout_vehicle_detail_insurance"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_shield"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_insurance"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Sigorta Bitiş: 08/08/2025" />
+                    </LinearLayout>
+
+                    <!-- Sigorta Bilgileri (Şirket + Poliçe) -->
+                    <View
+                        android:id="@+id/divider_insurance_info"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/layout_vehicle_detail_insurance_info"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_edit"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_insurance_info_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Sigorta Bilgileri: Allianz - 12345678" />
+                    </LinearLayout>
+
+                    <!-- Kasko -->
+                    <View
+                        android:id="@+id/divider_casco"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/layout_vehicle_detail_casco"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_shield"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_casco"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Kasko Bitiş: 08/08/2025" />
+                    </LinearLayout>
+
+                    <!-- Kasko Bilgileri (Şirket + Poliçe) -->
+                    <View
+                        android:id="@+id/divider_casco_info"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/layout_vehicle_detail_casco_info"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_edit"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_casco_info_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Kasko Bilgileri: AXA - 87654321" />
+                    </LinearLayout>
+
+                    <!-- Muayene -->
+                    <View
+                        android:id="@+id/divider_inspection"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/layout_vehicle_detail_inspection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_upcoming"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_inspection"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Muayene Tarihi: 08/08/2025" />
+                    </LinearLayout>
+
+                    <!-- Egzoz -->
+                    <View
+                        android:id="@+id/divider_exhaust"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/layout_vehicle_detail_exhaust"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_exhaust"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_exhaust"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Egzoz Emisyon: 08/08/2025" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1" />
+
+                    <!-- Kayıt Tarihi -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_history_modern"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_vehicle_detail_date"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Kayıt Tarihi: 15/05/2024" />
+                    </LinearLayout>
+
+                    <!-- Oluşturan -->
+                    <View
+                        android:id="@+id/divider_created_by"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?android:attr/dividerHorizontal"
+                        android:alpha="0.1"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/layout_created_by"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_person"
+                            app:tint="#4CAF50" />
+                        <TextView
+                            android:id="@+id/tv_created_by"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="15sp"
+                            tools:text="Oluşturan: Murat" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Piyasa Değeri Araştır Butonu -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_vehicle_market_value"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:text="Piyasa Değerini Araştır"
+            android:textSize="15sp"
+            android:padding="0dp"
+            android:textColor="#FF6600"
+            app:iconTint="#FF6600"
+            android:textAllCaps="false"
+            app:cornerRadius="12dp"
+            app:icon="@drawable/ic_search"
+            app:iconSize="18dp"
+            app:iconGravity="textStart"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"/>
+
+        <!-- İşlem Butonları -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_vehicle_edit"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Düzenle"
+                android:textSize="15sp"
+                android:padding="0dp"
+                android:textAllCaps="false"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_edit"
+                app:iconSize="18dp"
+                app:iconGravity="textStart"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"/>
+
+            <View android:layout_width="8dp" android:layout_height="1dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_vehicle_delete"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Sil"
+                android:textSize="15sp"
+                android:padding="0dp"
+                android:textColor="?attr/colorError"
+                app:iconTint="?attr/colorError"
+                android:textAllCaps="false"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_delete"
+                app:iconSize="18dp"
+                app:iconGravity="textStart"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"/>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_vehicle_close"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:text="Kapat"
+            android:textSize="15sp"
+            android:padding="0dp"
+            android:textAllCaps="false"
+            app:cornerRadius="12dp"
+            app:icon="@drawable/ic_back"
+            app:iconSize="18dp"
+            app:iconGravity="textStart"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"/>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

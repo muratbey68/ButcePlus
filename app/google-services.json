@@ -1,0 +1,100 @@
+{
+  "project_info": {
+    "project_number": "706065997422",
+    "project_id": "myappgeligidertakibi",
+    "storage_bucket": "myappgeligidertakibi.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:706065997422:android:0bb4ac3379bf5e6178507f",
+        "android_client_info": {
+          "package_name": "com.my.butceyonetimi"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "706065997422-986kkbvk1tq8levm768sd7g3crjlrr9v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.my.butceyonetimi",
+            "certificate_hash": "ae6f9c6cec5633809334e7205e52da3cf4fa156b"
+          }
+        },
+        {
+          "client_id": "706065997422-cqs487vccf4cl1pq2c70s1uq2b7lnevq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.my.butceyonetimi",
+            "certificate_hash": "ceaeebd7b15ea7edc0fcec22a26cf3ea7ff7ee2f"
+          }
+        },
+        {
+          "client_id": "706065997422-i223m12941qgjrpfgj90c3odkiduq8sh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACHb5OJRLFaoS__iM9cMiIBh4aqlbjHvY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "706065997422-i223m12941qgjrpfgj90c3odkiduq8sh.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:706065997422:android:b290ba837a31e82878507f",
+        "android_client_info": {
+          "package_name": "com.myapp.gelirgidertakibi"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "706065997422-5lp9nl06cse34hh7c1he9greqkcn4fl9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.myapp.gelirgidertakibi",
+            "certificate_hash": "ae6f9c6cec5633809334e7205e52da3cf4fa156b"
+          }
+        },
+        {
+          "client_id": "706065997422-q4cbp84rih8hvfq3rm0brr0j2vvldjie.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.myapp.gelirgidertakibi",
+            "certificate_hash": "ceaeebd7b15ea7edc0fcec22a26cf3ea7ff7ee2f"
+          }
+        },
+        {
+          "client_id": "706065997422-i223m12941qgjrpfgj90c3odkiduq8sh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACHb5OJRLFaoS__iM9cMiIBh4aqlbjHvY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "706065997422-i223m12941qgjrpfgj90c3odkiduq8sh.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

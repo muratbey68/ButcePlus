@@ -1,0 +1,40 @@
+ Volume in drive C has no label.
+ Volume Serial Number is 9456-C4ED
+
+ Directory of C:\Users\Murat\Desktop\Zamanlayici\Zamanlayici\app\build
+
+21.03.2026  17:15    <DIR>          .
+21.03.2026  17:15    <DIR>          ..
+21.03.2026  17:15    <DIR>          intermediates
+               0 File(s)              0 bytes
+
+ Directory of C:\Users\Murat\Desktop\Zamanlayici\Zamanlayici\app\build\intermediates
+
+21.03.2026  17:15    <DIR>          .
+21.03.2026  17:15    <DIR>          ..
+21.03.2026  17:15    <DIR>          data_binding_dependency_artifacts
+               0 File(s)              0 bytes
+
+ Directory of C:\Users\Murat\Desktop\Zamanlayici\Zamanlayici\app\build\intermediates\data_binding_dependency_artifacts
+
+21.03.2026  17:15    <DIR>          .
+21.03.2026  17:15    <DIR>          ..
+21.03.2026  17:15    <DIR>          debug
+               0 File(s)              0 bytes
+
+ Directory of C:\Users\Murat\Desktop\Zamanlayici\Zamanlayici\app\build\intermediates\data_binding_dependency_artifacts\debug
+
+21.03.2026  17:15    <DIR>          .
+21.03.2026  17:15    <DIR>          ..
+21.03.2026  17:15    <DIR>          dataBindingMergeDependencyArtifactsDebug
+               0 File(s)              0 bytes
+
+ Directory of C:\Users\Murat\Desktop\Zamanlayici\Zamanlayici\app\build\intermediates\data_binding_dependency_artifacts\debug\dataBindingMergeDependencyArtifactsDebug
+
+21.03.2026  17:15    <DIR>          .
+21.03.2026  17:15    <DIR>          ..
+               0 File(s)              0 bytes
+
+     Total Files Listed:
+               0 File(s)              0 bytes
+              14 Dir(s)  169.139.490.816 bytes free

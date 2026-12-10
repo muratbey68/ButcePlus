@@ -1,0 +1,124 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Assemble Debug APK",
+			"type": "shell",
+			"command": ".\\gradlew.bat",
+			"args": [
+				"assembleDebug",
+				"--no-daemon",
+				"--console=plain",
+				"--info"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Auto Build Debug (Continuous)",
+			"type": "shell",
+			"command": ".\\gradlew.bat",
+			"args": [
+				"assembleDebug",
+				"--continuous",
+				"--console=plain"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Clean Assemble Debug APK",
+			"type": "shell",
+			"command": ".\\gradlew.bat",
+			"args": [
+				"clean",
+				"assembleDebug",
+				"--no-daemon",
+				"--console=plain",
+				"--info"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Assemble Debug APK Fresh",
+			"type": "shell",
+			"command": ".\\gradlew.bat",
+			"args": [
+				"assembleDebug",
+				"--no-daemon",
+				"--console=plain",
+				"--rerun-tasks",
+				"--info"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Assemble Debug APK Verification",
+			"type": "shell",
+			"command": ".\\gradlew.bat",
+			"args": [
+				"assembleDebug",
+				"--no-daemon",
+				"--console=plain",
+				"--info"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Assemble Debug Short",
+			"type": "shell",
+			"command": ".\\gradlew.bat",
+			"args": [
+				"assembleDebug",
+				"--no-daemon",
+				"--console=plain"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Assemble Debug After BuildDir Fix",
+			"type": "shell",
+			"command": ".\\gradlew.bat",
+			"args": [
+				"assembleDebug",
+				"--no-daemon",
+				"--console=plain",
+				"--info"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Assemble Debug After Toggle+Tint",
+			"type": "shell",
+			"command": ".\\gradlew.bat",
+			"args": [
+				"assembleDebug",
+				"--no-daemon",
+				"--console=plain",
+				"--info"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Assemble Debug Classic Path",
+			"type": "shell",
+			"command": ".\\gradlew.bat",
+			"args": [
+				"assembleDebug",
+				"--no-daemon",
+				"--console=plain"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Assemble Debug After SelectionMode Fix",
+			"type": "shell",
+			"command": ".\\gradlew.bat",
+			"args": [
+				"assembleDebug",
+				"--no-daemon",
+				"--console=plain"
+			],
+			"isBackground": false
+		}
+	]
+}

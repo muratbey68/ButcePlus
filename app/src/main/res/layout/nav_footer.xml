@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:gravity="start|bottom">
+
+    <TextView
+        android:id="@+id/tv_footer_exchange_rates"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Kurlar yükleniyor..."
+        android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:id="@+id/tv_app_version"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Uygulama Sürümü: 1.0"
+        android:textAppearance="@style/TextAppearance.Material3.LabelSmall" />
+
+    <TextView
+        android:id="@+id/tv_developer_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Geliştirici Murat Y."
+        android:layout_marginTop="4dp"
+        android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+        android:textStyle="bold" />
+
+</LinearLayout>

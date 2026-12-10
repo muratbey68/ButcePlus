@@ -1,0 +1,222 @@
+<resources>
+    <string name="app_name">Bütçe Plus</string>
+
+    <string name="default_web_client_id">706065997422-i223m12941qgjrpfgj90c3odkiduq8sh.apps.googleusercontent.com</string>
+
+    <!-- Kategoriler -->
+    <string name="cat_rent">Kira-Aidat</string>
+    <string name="cat_bill">Fatura</string>
+    <string name="cat_education">Eğitim</string>
+    <string name="cat_credit">Kredi-Kredi Kartı</string>
+    <string name="cat_other">Diğer</string>
+
+    <!-- İşlemler -->
+    <string name="title_summary">Özet</string>
+    <string name="title_statistics">İstatistik</string>
+    <string name="action_edit">Düzenle</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_stop">Devre Dışı Bırak</string>
+    <string name="action_start">Aktif Et</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_update">Güncelle</string>
+    <string name="action_generate_report">PDF Raporu Al</string>
+    <string name="action_show_details">Tüm İşlemleri Göster</string>
+    <string name="action_all">Tümü</string>
+    <string name="action_export_pdf">PDF RAPORU AL</string>
+    <string name="action_compare_monthly">Aylık Giderleri Karşılaştır</string>
+    <string name="action_vault">Kasa</string>
+    <string name="label_vault_balance">Toplam Kasa Bakiyesi</string>
+    <string name="label_auto_vault_transfer">Tasarrufu Otomatik Olarak Aktar</string>
+    <string name="desc_auto_vault_transfer">Ay sonunda oluşan tasarrufu kasaya otomatik olarak aktarır</string>
+    <string name="label_vault_empty">Kasada henüz bir kayıt bulunmuyor.</string>
+    <string name="label_asset_type">Varlık Türü</string>
+    <string name="label_quantity">Miktar (Gram/Adet)</string>
+    <string name="label_cash">Nakit</string>
+    <string name="label_gold">Altın</string>
+    <string name="label_gold_type">Altın Türü</string>
+    <string name="gold_type_gram">Gram Altın</string>
+    <string name="gold_type_ceyrek">Çeyrek Altın</string>
+    <string name="gold_type_yarim">Yarım Altın</string>
+    <string name="gold_type_tam">Tam Altın</string>
+    <string name="gold_type_cumhuriyet">Cumhuriyet Altını</string>
+    <string name="gold_type_ata">Ata Altın</string>
+    <string name="gold_type_resat">Reşat Altın</string>
+    <string name="label_silver">Gümüş (Gram)</string>
+    <string name="label_manual_price">Manuel Altın Fiyatı Gir</string>
+    <string name="label_gram_price">Altın Fiyatı Gir (TL)</string>
+    <string name="label_total_amount_tl">Toplam Tutar (TL)</string>
+    <string name="label_manual_price_info">(Bu seçenek aktif edilmezse TCMB üzerinden çekilen gram altın veya gümüş fiyatı geçerlidir)</string>
+    <string name="label_live_price_format">TCMB %1$s Fiyatı: %2$.2f TL</string>
+    <string name="label_ounce_price_format">TCMB Ons Fiyatı: %1$.2f USD (%2$.2f TL)</string>
+    <string name="label_calculated_total_format">Toplam: %1$.2f TL</string>
+    <string name="error_price_not_found">Fiyat bilgisi yüklenemedi. İnternet bağlantınızı kontrol edin.</string>
+    <string name="msg_vault_added">Kayıt başarıyla eklendi</string>
+    <string name="msg_vault_deleted">Kayıt başarıyla silindi</string>
+    <string name="msg_vault_updated">Kayıt başarıyla düzenlendi</string>
+    <string name="label_monthly_transfer">Aylık Gelir Aktarımı</string>
+
+    <!-- Mesajlar -->
+    <string name="msg_delete_confirm">Bu işlemi silmek istediğinizden emin misiniz?</string>
+    <string name="msg_payment_started">Gider aktif edildi</string>
+    <string name="msg_payment_disabled">Gider devre dışı bırakıldı</string>
+    <string name="msg_payment_inactive">Gider devre dışı</string>
+    <string name="msg_remaining_days"> (Kalan: %1$d gün)</string>
+    <string name="msg_remaining_time"> (Kalan: %1$d sa %2$d dk)</string>
+    <string name="msg_overdue"> (Gecikti)</string>
+    <string name="msg_report_generating">Rapor hazırlanıyor...</string>
+    <string name="msg_report_success">Rapor başarıyla oluşturuldu.</string>
+    <string name="msg_report_error">Rapor oluşturulurken bir hata oluştu.</string>
+    <string name="msg_converted_amount">%1$s (%2$s TL)</string>
+
+    <!-- Etiketler -->
+    <string name="label_reminder_before">Gider Tarihinden Önce Hatırlat</string>
+    <string name="label_total_income">Toplam Gelir</string>
+    <string name="label_total_expense">Toplam Gider</string>
+    <string name="label_paid_expenses">* Ödenen Giderler</string>
+    <string name="label_unpaid_expenses">* Ödenecek Giderler</string>
+    <string name="label_remaining_balance">Tasarruf</string>
+    <string name="label_expense_distribution">Gider Dağılımı</string>
+    <string name="label_created_by">Kaydeden: %1$s</string>
+    <string name="label_overdue_days_count">Gecikti: %1$d gün</string>
+    <string name="label_remaining_days_count">Kalan Gün: %1$d</string>
+    <string name="label_remaining_time_short">Kalan: %1$d sa %2$d dk</string>
+    <string name="label_reminder_date_info">Hatırlatılacak Tarih: %1$s</string>
+
+    <!-- Ayarlar ve Veri Yönetimi -->
+    <string name="settings_general_title">Genel Ayarlar</string>
+    <string name="settings_notification_title">Bildirim Ayarları</string>
+    <string name="notify_new_expense">Yeni Gider Kaydı Bildirimi</string>
+    <string name="notify_new_income">Yeni Gelir Kaydı Bildirimi</string>
+    <string name="notify_payment_paid">Gider Kaydı Ödemesi Yapıldı Bildirimi</string>
+    <string name="notify_record_deleted">Kayıt Silindi Bildirimi</string>
+    <string name="notify_record_updated">Kayıt Düzenlendi Bildirimi</string>
+    <string name="settings_data_privacy_title">Veri ve Gizlilik</string>
+    <string name="settings_data_management_title">Veri Yönetimi</string>
+    <string name="settings_data_management_desc">Tüm verileri kalıcı olarak sıfırla</string>
+
+    <string name="payment_due_title">Ödeme Zamanı Geldi: %1$s</string>
+    <string name="payment_due_message">Gider Adı: %1$s\nTutar: %2$s %3$s\nZamanı gelen bu ödemeyi lütfen gerçekleştirin.</string>
+    <string name="ok_button">Tamam</string>
+
+    <string name="navigation_drawer_open">Menüyü Aç</string>
+    <string name="navigation_drawer_close">Menüyü Kapat</string>
+
+    <!-- Widget -->
+    <string name="widget_updating">Güncelleniyor...</string>
+
+    <!-- Kasa Otomatik Aktarım Yetki Mesajları -->
+    <string name="msg_auto_vault_no_permission">Aile grubuna dahil olduğunuzdan ve yönetici yetkisine sahip olmadığınızdan bu özelliği aktif edememektesiniz.</string>
+    <string name="msg_preferred_day_no_permission">Aile grubuna dahil olduğunuzdan ve yönetici yetkisine sahip olmadığınızdan bütçe başlangıç gününü değiştiremezsiniz.</string>
+    <string name="msg_auto_vault_other_admin_active">Aile grubunuzdan %1$s isimli yönetici bu özelliği aktif ettiğinden siz aktif edememektesiniz.</string>
+    <string name="msg_vault_synced">Kasa başarıyla güncellendi</string>
+    <string name="msg_pull_to_refresh">Güncellemek için çekip bırakın</string>
+    <string name="stats_expense">Gider İstatistiği</string>
+    <string name="stats_saving">Tasarruf İstatistiği</string>
+    <string name="label_give_admin_privilege">Yönetici yetkisi ver</string>
+
+    <!-- Kasa Hedef Modülü -->
+    <string name="label_vault_goal">Kasa Hedefi</string>
+    <string name="label_target_amount">Hedef Tutar (TL)</string>
+    <string name="label_target_months">Hedef Süre (Ay)</string>
+    <string name="label_probability">Başarı İhtimali</string>
+    <string name="label_monthly_required">Aylık Gereken Tasarruf</string>
+    <string name="label_current_avg_saving">Aylık Ortalama Tasarruf</string>
+    <string name="label_goal_set">Hedef Belirle</string>
+    <string name="label_goal_update">Hedefi Güncelle</string>
+    <string name="label_goal_details">Hedef Detayları</string>
+    <string name="msg_goal_info_format">Geçmiş 12 aylık tasarruf ortalamanız %1$s. Hedef için gereken %2$s. Aylık tasarrufunuzu %3$s daha artırmalısınız.</string>
+    <string name="msg_goal_on_track">Geçmiş 12 aylık tasarruf ortalamanız %1$s, gereken tutarın %2$s üzerinde. Bu hızla hedefinize ulaşabilirsiniz!</string>
+    <string name="label_remaining_to_goal">Hedefe Kalan</string>
+    <string name="label_progress">İlerleme</string>
+    <string name="error_invalid_goal">Lütfen geçerli bir tutar ve süre giriniz.</string>
+    <string name="no_vehicle_selected">Araç Seçilmedi</string>
+    <string name="label_all_vehicles">Tüm Araçlar</string>
+    <string name="label_all_expenses">Tüm Giderler</string>
+    <string name="label_total_vehicle_expense">Toplam Araç Gideri</string>
+    <string name="label_category">Kategori</string>
+    <string name="label_vehicle_share">Araç Payı</string>
+    <string name="label_all_transactions">Tüm İşlemler</string>
+    <string name="action_yearly_comparison">Yıllık İstatistikleri Görüntüle</string>
+    <string name="title_yearly_comparison">Yıllık Karşılaştırma</string>
+    <string name="label_select_year">Yıl Seçin</string>
+    <string name="label_year_1">Birinci Yıl</string>
+    <string name="label_year_2">İkinci Yıl</string>
+    <string name="label_no_data_for_year">Bu yıla ait veri bulunamadı.</string>
+    <string name="hint_search_past_payments">Gider kaydı veya kaydeden ara...</string>
+    <string name="label_unknown">Bilinmiyor</string>
+    <string name="label_personal">Kişisel</string>
+    <string name="label_user">Kullanıcı</string>
+    <string name="label_expense">Gider</string>
+    <string name="label_saving">Tasarruf</string>
+    <string name="label_category_filter">Kategori Bazlı Filtreleme</string>
+    <string name="label_member_filter">Kişi Bazlı Filtreleme</string>
+    <string name="label_member_spending">Kişi Giderleri</string>
+
+    <!-- PDF Raporu Yaylımı -->
+    <string name="report_title_vehicle">Araç Gider Özeti</string>
+    <string name="report_title_budget">Bütçe Yönetim Raporu</string>
+    <string name="report_personal_budget">Kişisel Bütçe Raporu</string>
+    <string name="report_household_budget">Aile Grubu Bütçe Raporu</string>
+    <string name="report_total_budget">Toplam Bütçe Raporu</string>
+    <string name="report_vehicle_expense">Araç Gider Raporu</string>
+
+    <string name="report_footer_user">👤 Raporu Alan: %1$s</string>
+    <string name="report_footer_date">⏰ Rapor Tarihi: %1$s</string>
+    <string name="report_footer_type">📋 Rapor Türü: %1$s</string>
+    <string name="report_footer_household">🏠 Aile Grubu: %1$s</string>
+    <string name="report_footer_page">Sayfa %1$d</string>
+    <string name="report_generated_by_info">Bu rapor Bütçe Yönetimi uygulaması tarafından %1$s tarihinde oluşturulmuştur.</string>
+
+    <string name="report_period">RAPOR DÖNEMİ</string>
+    <string name="report_comparison_period">Karşılaştırma Periyodu</string>
+    <string name="report_financial_summary">📊 GİDER ÖZETİ</string>
+    <string name="report_income_distribution">💰 GELİR DAĞILIMI</string>
+    <string name="report_expense_distribution_title">💸 GİDER DAĞILIMI</string>
+    <string name="report_analysis_summary">📋 Analiz Özeti</string>
+    <string name="report_yearly_analysis">📋 Yıllık Analiz Özeti</string>
+    <string name="report_comparison_analysis">📋 Karşılaştırmalı Analiz</string>
+    <string name="report_yearly_distribution">📊 Kategori Bazlı Dağılım</string>
+    <string name="report_trend_yearly">Geçen yıla göre değişim</string>
+    <string name="report_trend_current">Bu yılki toplam tutar</string>
+
+    <string name="report_table_plate">🚗 PLAKA</string>
+    <string name="report_table_date">📅 TARİH</string>
+    <string name="report_table_desc">📝 AÇIKLAMA</string>
+    <string name="report_table_type">🔄 RAPOR TÜRÜ</string>
+    <string name="report_table_creator">✍️ EKLEYEN</string>
+    <string name="report_table_category">📂 KATEGORİ</string>
+    <string name="report_table_amount">💵 TUTAR</string>
+    <string name="report_table_diff">TASARRUF (TL)</string>
+    <string name="report_table_change">DEĞİŞİM %</string>
+    <string name="report_table_share">GENEL PAY %</string>
+
+    <string name="report_monthly_saving_comparison">Aylık Tasarruf Karşılaştırma Raporu</string>
+    <string name="report_monthly_expense_comparison">Aylık Karşılaştırma Raporu</string>
+    <string name="report_yearly_saving_comparison">Yıllık Tasarruf Karşılaştırma Raporu</string>
+    <string name="report_yearly_expense_comparison">Yıllık Karşılaştırma Raporu</string>
+    <string name="report_monthly_saving_analysis">Aylık Tasarruf Analiz Raporu</string>
+    <string name="report_monthly_expense_analysis">Aylık Gider Analiz Raporu</string>
+    <string name="report_yearly_saving_analysis">Yıllık Tasarruf Analiz Raporu</string>
+    <string name="report_yearly_expense_analysis">Yıllık Gider Analiz Raporu</string>
+
+    <string name="report_yearly_comparison">Yıllık Karşılaştırma Raporu</string>
+    <string name="report_monthly_comparison">Aylık Karşılaştırma Raporu</string>
+    <string name="report_monthly_analysis">Aylık Analiz Raporu</string>
+
+    <string name="report_saving_comparison">📊 Tasarruf Karşılaştırması</string>
+    <string name="report_expense_comparison">📊 Toplam Gider Karşılaştırması</string>
+    <string name="report_saving_analysis_detail">📋 Tasarruf Analiz Detayı</string>
+    <string name="report_expense_change_category">📋 Kategori Bazlı Değişim</string>
+    <string name="report_saving_chart">📊 Tasarruf Grafiği</string>
+    <string name="report_expense_chart">📊 Gider Grafiği</string>
+
+    <string name="report_no_data">Raporlanacak veri bulunamadı.</string>
+    <string name="report_no_data_toast">Herhangi bir veri bulunamadığından rapor alamazsınız.</string>
+    <string name="report_no_data_for_year_analysis">Bu yıl için henüz veri girişi bulunmuyor.</string>
+    <string name="report_no_comparison_data">Karşılaştırılacak %1$s yılı verisi bulunamadı.</string>
+    <string name="report_save_success">Rapor Download/Bütçe Yönetimi klasörüne kaydedildi.</string>
+    <string name="report_save_error">Hata: Rapor oluşturulurken bir sorun oluştu.</string>
+    <string name="report_open_error">PDF okuyucu bulunamadı.</string>
+
+</resources>

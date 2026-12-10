@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Yuvarlak arka plan resmi (Koyu Lacivert) -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#001F3F" />
+            <stroke android:width="1.5dp" android:color="#D4AF37" />
+        </shape>
+    </item>
+    <!-- Uygulama logosu (küçültülerek ortalanır) -->
+    <item
+        android:gravity="center"
+        android:drawable="@drawable/uygulama_logosu"
+        android:top="4dp"
+        android:bottom="4dp"
+        android:left="4dp"
+        android:right="4dp" />
+</layer-list>
+

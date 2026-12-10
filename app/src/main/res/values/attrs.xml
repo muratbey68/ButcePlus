@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<attr name="topBarBackground" format="color|reference" />
+	<attr name="topBarContentColor" format="color|reference" />
+	<attr name="drawerHeaderBackground" format="color|reference" />
+	<attr name="drawerHeaderContentColor" format="color|reference" />
+    <attr name="comparisonCard1Background" format="color|reference" />
+    <attr name="comparisonCard2Background" format="color|reference" />
+    <attr name="comparisonCard1Text" format="color|reference" />
+    <attr name="comparisonCard2Text" format="color|reference" />
+</resources>

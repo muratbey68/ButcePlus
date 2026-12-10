@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/incomeFragment">
+
+    <fragment
+        android:id="@+id/incomeFragment"
+        android:name="com.my.butceyonetimi.IncomeFragment"
+        android:label="Gelirler"
+        tools:layout="@layout/fragment_income" />
+
+    <fragment
+        android:id="@+id/paymentsFragment"
+        android:name="com.my.butceyonetimi.PaymentsFragment"
+        android:label="Giderler"
+        tools:layout="@layout/fragment_payments" />
+
+    <fragment
+        android:id="@+id/monthlySummaryFragment"
+        android:name="com.my.butceyonetimi.MonthlySummaryFragment"
+        android:label="@string/title_summary"
+        tools:layout="@layout/fragment_monthly_summary">
+        <action
+            android:id="@+id/action_monthlySummaryFragment_to_monthlyComparisonFragment"
+            app:destination="@id/monthlyComparisonFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/monthlyComparisonFragment"
+        android:name="com.my.butceyonetimi.MonthlyComparisonFragment"
+        android:label="@string/title_statistics"
+        tools:layout="@layout/fragment_monthly_comparison">
+        <action
+            android:id="@+id/action_monthlyComparisonFragment_to_yearlyComparisonFragment"
+            app:destination="@id/yearlyComparisonFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/yearlyComparisonFragment"
+        android:name="com.my.butceyonetimi.YearlyComparisonFragment"
+        android:label="@string/title_yearly_comparison"
+        tools:layout="@layout/fragment_yearly_comparison" />
+
+    <fragment
+        android:id="@+id/vaultFragment"
+        android:name="com.my.butceyonetimi.VaultFragment"
+        android:label="Kasa"
+        tools:layout="@layout/fragment_vault" />
+
+    <fragment
+        android:id="@+id/pastPaymentsFragment"
+        android:name="com.my.butceyonetimi.PastPaymentsFragment"
+        android:label="Geçmiş Ödemeler"
+        tools:layout="@layout/fragment_past_payments" />
+
+    <fragment
+        android:id="@+id/subscriptionsFragment"
+        android:name="com.my.butceyonetimi.SubscriptionsFragment"
+        android:label="Abonelikler"
+        tools:layout="@layout/fragment_subscriptions" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.my.butceyonetimi.SettingsFragment"
+        android:label="Ayarlar"
+        tools:layout="@layout/fragment_settings">
+        <action
+            android:id="@+id/action_settingsFragment_to_paymentsFragment"
+            app:destination="@id/paymentsFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/fade_out"
+            app:popUpTo="@id/paymentsFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/familyGroupFragment"
+        android:name="com.my.butceyonetimi.FamilyGroupFragment"
+        android:label="Aile Grubu"
+        tools:layout="@layout/fragment_family_group" />
+
+    <fragment
+        android:id="@+id/vehicleHomeFragment"
+        android:name="com.my.butceyonetimi.VehicleHomeFragment"
+        android:label="Araç Yönetimi"
+        tools:layout="@layout/fragment_vehicle_home" />
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.my.butceyonetimi.AboutFragment"
+        android:label="Hakkında"
+        tools:layout="@layout/fragment_about" />
+</navigation>

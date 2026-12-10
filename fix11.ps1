@@ -1,0 +1,1 @@
+=[IO.File]::ReadAllText('app\src\main\java\com\example\zamanlayici\IncomeFragment.kt'); =.Replace('getBoolean(\" "is_admin\, false)  mem', 'getBoolean(\is_admin\, false) | | mem'); [IO.File]::WriteAllText('app\src\main\java\com\example\zamanlayici\IncomeFragment.kt',) 

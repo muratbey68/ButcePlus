@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alt tarafta yüzen FAB/aksiyon düğmesi tarafından örtülmemesi için
+     RecyclerView'a başlangıçta bir bottom padding veriyoruz; kod tarafında
+     dinamik olarak daha doğru bir padding uygulanır. -->
+<androidx.recyclerview.widget.RecyclerView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rv_payments"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingBottom="72dp"
+    android:clipToPadding="false" />

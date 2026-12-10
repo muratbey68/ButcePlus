@@ -1,0 +1,578 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="16dp"
+    app:cardCornerRadius="28dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="24dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cv_category_icon"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="@color/primary"
+            app:cardCornerRadius="35dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="0dp">
+
+            <TextView
+                android:id="@+id/tv_detail_category_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:textSize="32sp"
+                tools:text="🧾" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tv_detail_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+            android:textStyle="bold"
+            tools:text="Kira Ödemesi" />
+
+        <TextView
+            android:id="@+id/tv_detail_category"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+            android:textColor="?android:attr/textColorSecondary"
+            tools:text="Kira-Aidat" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="?attr/colorSurfaceVariant"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Ödeme Tutarı -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <ImageView
+                        android:id="@+id/iv_detail_amount_icon"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_summary_modern"
+                        app:tint="#4CAF50"
+                        android:contentDescription="Tutar" />
+
+                    <TextView
+                        android:id="@+id/tv_detail_amount_prefix"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:textSize="15sp"
+                        tools:text="Ödeme Tutarı: " />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/tv_detail_amount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            tools:text="15.000,00 ₺" />
+                        <TextView
+                            android:id="@+id/tv_detail_amount_try"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="14sp"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:visibility="gone"
+                            tools:text="(= ₺ 450.000,00)" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/divider_amount"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="?android:attr/dividerHorizontal"
+                    android:alpha="0.1" />
+
+                <!-- Ödeme Tarihi -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <ImageView
+                        android:id="@+id/iv_detail_date_icon"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_upcoming"
+                        app:tint="#4CAF50"
+                        android:contentDescription="Ödeme Tarihi" />
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginStart="8dp">
+                        <TextView
+                            android:id="@+id/tv_detail_date"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="15sp"
+                            tools:text="Ödeme Tarihi: 15/05/2024 14:30" />
+                        <TextView
+                            android:id="@+id/tv_detail_reminder"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="14sp"
+                            android:textColor="?attr/colorError"
+                            android:visibility="gone"
+                            tools:visibility="visible"
+                            tools:text="Hatırlatma: 2 gün önce" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/divider_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="?android:attr/dividerHorizontal"
+                    android:alpha="0.1" />
+
+                <!-- Kilometre -->
+                <LinearLayout
+                    android:id="@+id/layout_detail_mileage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:visibility="gone">
+                    <ImageView
+                        android:id="@+id/iv_detail_mileage_icon"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_speedometer_modern"
+                        app:tint="#4CAF50"
+                        android:contentDescription="Kilometre" />
+                    <TextView
+                        android:id="@+id/tv_detail_mileage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:textSize="15sp"
+                        tools:text="Kilometre: 50.000 KM" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/divider_mileage"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="?android:attr/dividerHorizontal"
+                    android:alpha="0.1"
+                    android:visibility="gone" />
+
+                <!-- İşlem Tarihi (Gider/Bakım Tarihi) -->
+                <LinearLayout
+                    android:id="@+id/layout_detail_transaction_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:visibility="gone">
+                    <ImageView
+                        android:id="@+id/iv_detail_transaction_date_icon"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_upcoming"
+                        app:tint="#4CAF50"
+                        android:contentDescription="Tarih" />
+                    <TextView
+                        android:id="@+id/tv_detail_transaction_date"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:textSize="15sp"
+                        tools:text="Gider Tarihi: 15/05/2024" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/divider_transaction_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="?android:attr/dividerHorizontal"
+                    android:alpha="0.1"
+                    android:visibility="gone" />
+
+                <!-- Gider Detayları -->
+                <LinearLayout
+                    android:id="@+id/layout_detail_notes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:visibility="gone">
+                    <ImageView
+                        android:id="@+id/iv_detail_notes_icon"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_summary_modern"
+                        app:tint="#4CAF50"
+                        android:contentDescription="Detaylar" />
+                    <TextView
+                        android:id="@+id/tv_detail_notes"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:textSize="15sp"
+                        tools:text="Gider Detayları: Örnek detay" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/divider_notes"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="?android:attr/dividerHorizontal"
+                    android:alpha="0.1"
+                    android:visibility="gone" />
+
+                <!-- Gelecek Bakım KM -->
+                <LinearLayout
+                    android:id="@+id/layout_detail_next_mileage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:visibility="gone">
+                    <ImageView
+                        android:id="@+id/iv_detail_next_mileage_icon"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_speedometer_modern"
+                        app:tint="#4CAF50"
+                        android:contentDescription="Gelecek Bakım KM" />
+                    <TextView
+                        android:id="@+id/tv_detail_next_mileage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:textSize="15sp"
+                        tools:text="Sonraki Bakım KM: 60.000 KM" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/divider_next_mileage"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="?android:attr/dividerHorizontal"
+                    android:alpha="0.1"
+                    android:visibility="gone" />
+
+                <!-- Gelecek Bakım Tarihi -->
+                <LinearLayout
+                    android:id="@+id/layout_detail_next_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:visibility="gone">
+                    <ImageView
+                        android:id="@+id/iv_detail_next_date_icon"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_upcoming"
+                        app:tint="#4CAF50"
+                        android:contentDescription="Gelecek Bakım Tarihi" />
+                    <TextView
+                        android:id="@+id/tv_detail_next_date"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:textSize="15sp"
+                        tools:text="Sonraki Bakım Tarihi: 15/05/2025" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/divider_next_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="?android:attr/dividerHorizontal"
+                    android:alpha="0.1"
+                    android:visibility="gone" />
+
+                <!-- Ödemeyi Kaydeden / Oluşturan -->
+                <LinearLayout
+                    android:id="@+id/layout_detail_creator"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:visibility="gone">
+                    <ImageView
+                        android:id="@+id/iv_detail_creator_icon"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_person"
+                        app:tint="#4CAF50"
+                        android:contentDescription="Kaydeden" />
+                    <TextView
+                        android:id="@+id/tv_detail_creator"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:textSize="15sp"
+                        tools:text="Ödemeyi Kaydeden: Murat" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/divider_creator"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="?android:attr/dividerHorizontal"
+                    android:alpha="0.1" />
+
+                <!-- Oluşturma Tarihi -->
+                <LinearLayout
+                    android:id="@+id/layout_detail_created_at"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:visibility="gone">
+                    <ImageView
+                        android:id="@+id/iv_detail_created_at_icon"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_history_modern"
+                        app:tint="#4CAF50"
+                        android:contentDescription="Oluşturma Tarihi" />
+                    <TextView
+                        android:id="@+id/tv_detail_created_at"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:textSize="15sp"
+                        tools:text="Oluşturma Tarihi: 10/05/2024 12:00" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/divider_created_at"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="?android:attr/dividerHorizontal"
+                    android:alpha="0.1" />
+
+                <!-- Ödeyen Bilgisi / Servis Konum -->
+                <LinearLayout
+                    android:id="@+id/layout_detail_payer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:visibility="gone">
+                    <ImageView
+                        android:id="@+id/iv_paid_icon"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_paid_modern"
+                        app:tint="#4CAF50"
+                        android:contentDescription="Ödeyen" />
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginStart="8dp">
+                        <TextView
+                            android:id="@+id/tv_detail_paid_by"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="15sp"
+                            tools:text="Ödeyen: Ayşe" />
+                        <TextView
+                            android:id="@+id/tv_detail_completion_date"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="14sp"
+                            android:textColor="?android:attr/textColorSecondary"
+                            android:visibility="gone"
+                            tools:text="Ödeme Tarihi: 11/05/2024 09:30" />
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Yönetici/Oluşturan Butonları -->
+        <LinearLayout
+            android:id="@+id/layout_admin_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_detail_edit"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="@string/action_edit"
+                android:textSize="15sp"
+                android:padding="0dp"
+                android:textAllCaps="false"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_edit"
+                app:iconSize="18dp"
+                app:iconGravity="textStart"
+                android:insetTop="0dp"
+                android:insetBottom="0dp" />
+
+            <View android:id="@+id/view_edit_delete_divider" android:layout_width="8dp" android:layout_height="1dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_detail_delete"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="@string/action_delete"
+                android:textSize="15sp"
+                android:padding="0dp"
+                android:textColor="?attr/colorError"
+                app:iconTint="?attr/colorError"
+                android:textAllCaps="false"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_delete"
+                app:iconSize="18dp"
+                app:iconGravity="textStart"
+                android:insetTop="0dp"
+                android:insetBottom="0dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layout_close_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <FrameLayout
+                android:id="@+id/layout_action_container"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_detail_mark_paid"
+                    style="@style/Widget.Material3.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Ödendi İşaretle"
+                    android:textSize="15sp"
+                    android:padding="0dp"
+                    android:textAllCaps="false"
+                    app:cornerRadius="12dp"
+                    android:visibility="gone"
+                    tools:visibility="visible"
+                    app:icon="@drawable/ic_paid_modern"
+                    app:iconSize="18dp"
+                    app:iconGravity="textStart"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_detail_activate"
+                    style="@style/Widget.Material3.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Aktif Et"
+                    android:textSize="15sp"
+                    android:padding="0dp"
+                    android:textAllCaps="false"
+                    app:cornerRadius="12dp"
+                    android:visibility="gone"
+                    tools:visibility="visible"
+                    app:icon="@drawable/ic_restore_modern"
+                    app:iconSize="18dp"
+                    app:iconGravity="textStart"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp" />
+            </FrameLayout>
+
+            <View
+                android:id="@+id/view_activate_close_divider"
+                android:layout_width="8dp"
+                android:layout_height="1dp"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_detail_close"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Kapat"
+                android:textSize="15sp"
+                android:padding="0dp"
+                android:textAllCaps="false"
+                app:cornerRadius="12dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                app:icon="@drawable/ic_back"
+                app:iconSize="18dp"
+                app:iconGravity="textStart" />
+        </LinearLayout>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

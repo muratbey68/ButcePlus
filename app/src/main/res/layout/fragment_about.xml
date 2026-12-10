@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Hakkında &amp; Kullanım Rehberi"
+            android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bütçe Plus: Bütçe, Tasarruf ve Yaşam Asistanı"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+            android:textColor="?attr/colorPrimary" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Bütçe Plus; gelirlerinizi, giderlerinizi, aboneliklerinizi, birikim hedeflerinizi ve araç masraflarınızı tek merkezden kolayca yönetmenizi sağlayan kapsamlı bir kişisel ve aile finans asistanıdır. Google Bulut senkronizasyonu ve güvenli aile grubu paylaşımı ile bütçeniz her zaman kontrolünüz altındadır."
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+
+        <!-- 1. Gelirler -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="📈 1. Gelir Yönetimi ve Takibi"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="• Maaş, kira, ek gelir gibi kazanç kaynaklarınızı kategorize ederek ekleyin.\n• Düzenli gelirleriniz için 'Her Ay Tekrar Eden' seçeneği ile otomatik takip sağlayın.\n• Farklı para birimleriyle (TRY, USD, EUR, GBP) giriş yapın; TCMB kurları ile TL karşılığı otomatik hesaplansın."
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+
+        <!-- 2. Giderler -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="📉 2. Gider, Fatura ve Taksit Takibi"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="• Taksitli alışverişlerinizi (2 ila 48 ay) kolayca planlayın; her ay taksit tutarı bütçenize otomatik yansısın.\n• Ödemenize kalan günleri anlık görün; vadesine 3 günden az kalanlar için renkli uyarılar alın.\n• Tek tıkla harcamalarınızı 'Ödendi' olarak işaretleyin."
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+
+        <!-- 3. Abonelikler -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="🔁 3. Dijital Abonelik Yönetimi"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="• Netflix, Spotify, internet veya yazılım aboneliklerinizi özel abonelikler ekranında toplayın.\n• Haftalık, aylık veya yıllık yenilenen periyotlarla toplam sabit abonelik giderlerinizi analiz edin."
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+
+        <!-- 4. Araç Yönetimi -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="🚗 4. Araç Yönetimi &amp; Masraf Takibi"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="• Aracınızın yakıt, bakım, sigorta, kasko, muayene ve egzoz emisyon gibi tüm masraflarını ve tarihini kaydedin.\n• Yaklaşan servis ve poliçe bitiş hatırlatıcıları ile hiçbir detayı kaçırmayın.\n• Detay ekranından araç bilgilerini tek tıkla panoya kopyalayın ve aile üyelerinizle yönetin."
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+
+        <!-- 5. Birikim Kasası -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="💰 5. Birikim Kasası ve Hedefler"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="• Ev, araba veya tatil gibi hayalleriniz için özel birikim kasaları kurun.\n• Hedef tutarı ve süreyi belirleyin; aylık ne kadar biriktirmeniz gerektiğini ve hedefe ulaşma yüzdenizi gerçek zamanlı takip edin."
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+
+        <!-- 6. İstatistikler & PDF -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="📊 6. İstatistikler, Karşılaştırma &amp; PDF Raporlar"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="• Aylık ve yıllık verilerinizi grafiklerle analiz edin; iki dönemi yan yana karşılaştırın.\n• Kategori bazlı değişim oranlarını (artış/azalış renkli göstergelerle) inceleyin.\n• Profesyonel, detaylı PDF raporları oluşturarak paylaşıma açın veya arşivleyin."
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+
+        <!-- 7. Aile Grubu -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="👨‍👩‍👧‍👦 7. Aile Grubu &amp; Ortak Bütçe Yönetimi"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="• Aile üyelerinizi e-posta ile davet ederek ortak bir bütçe havuzunda buluşun.\n• Yönetici yetkileriyle hangi üyelerin Kasa veya Araç Yönetimi kayıtlarını görebileceğini güvenle ayarlayın.\n• Tüm işlemler bulut üzerinden anında tüm cihazlarla senkronize olsun."
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+
+        <!-- 8. Ayarlar & Widget -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="⚙️ 8. Tema, Font ve Widget Desteği"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="• Zevkinize uygun farklı renk temaları ve ayarlanabilir yazı boyutu ölçeği.\n• Ana ekran widget'ları ile uygulamayı açmadan bütçenizi ve ödemelerinizi takip edin."
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/colorOutlineVariant"
+            android:layout_marginVertical="24dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Geliştirici Bilgisi:"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Murat Y."
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="İletişim:"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Hata bildirimi ve geliştirme önerisi için:"
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+
+        <LinearLayout
+            android:id="@+id/layout_contact_email"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_mail"
+                app:tint="?attr/colorPrimary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="murat.ymsk@gmail.com"
+                android:textColor="?attr/colorPrimary"
+                android:textStyle="bold"
+                android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

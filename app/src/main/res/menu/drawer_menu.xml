@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/settingsFragment"
+            android:icon="@drawable/avd_settings"
+            android:title="Ayarlar" />
+        <item
+            android:id="@+id/familyGroupFragment"
+            android:icon="@drawable/ic_family"
+            android:title="Aile Grubu" />
+        <item
+            android:id="@+id/vehicleHomeFragment"
+            android:icon="@drawable/ic_car_nav_modern"
+            android:title="Araç Yönetimi" />
+        <item
+            android:id="@+id/aboutFragment"
+            android:icon="@drawable/avd_info"
+            android:title="Hakkında" />
+        <item
+            android:id="@+id/nav_logout"
+            android:icon="@drawable/ic_logout"
+            android:title="Oturumu Kapat" />
+    </group>
+</menu>

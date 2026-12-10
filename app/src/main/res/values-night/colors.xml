@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="settings_background">#121212</color>
+    <!-- Dark theme list item background - Stronger contrast with background (#191C1D) -->
+    <color name="list_item_background">#31393D</color>
+</resources>
