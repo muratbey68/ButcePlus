@@ -9,11 +9,15 @@ plugins {
 def baseVersionCode = 60
 def getGitCommitCount = { ->
     try {
-        def process = 'git rev-list --count HEAD'.execute(null, rootProject.projectDir)
-        process.waitFor()
-        def count = process.text.trim().toInteger()
+        def stdout = new ByteArrayOutputStream()
+        exec {
+            commandLine 'git', 'rev-list', '--count', 'HEAD'
+            standardOutput = stdout
+            ignoreExitValue = true
+        }
+        def count = stdout.toString().trim().toInteger()
         return count > 0 ? count : 1
-    } catch (Exception ignore) {
+    } catch (e) {
         return 1
     }
 }
