@@ -1313,7 +1313,19 @@ class MonthlySummaryFragment : Fragment() {
         try { amountFormat.currency = java.util.Currency.getInstance(payment.currencyCode) } catch (e: Exception) {}
         val prefixView = dialogView.findViewById<TextView>(R.id.tv_detail_amount_prefix)
         if (prefixView != null) prefixView.text = "Gider Tutarı: "
-        dialogView.findViewById<TextView>(R.id.tv_detail_amount).text = amountFormat.format(payment.amount)
+        val tvDetailAmount = dialogView.findViewById<TextView>(R.id.tv_detail_amount)
+        if (tvDetailAmount != null) tvDetailAmount.text = amountFormat.format(payment.amount)
+        val layoutDetailAmount = dialogView.findViewById<View>(R.id.layout_detail_amount) ?: tvDetailAmount
+        layoutDetailAmount?.setOnClickListener {
+            val amountText = tvDetailAmount?.text?.toString() ?: ""
+            val cleanAmountText = amountText.replace(Regex("[^0-9,.\\-]"), "").trim()
+            if (cleanAmountText.isNotEmpty()) {
+                val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                val clip = android.content.ClipData.newPlainText("Tutar", cleanAmountText)
+                clipboard.setPrimaryClip(clip)
+                requireContext().showCustomToast("Tutar panoya kopyalandı: $cleanAmountText")
+            }
+        }
         
         val tvAmountTry = dialogView.findViewById<TextView>(R.id.tv_detail_amount_try)
         if (tvAmountTry != null) {

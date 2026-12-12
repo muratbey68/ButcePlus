@@ -18,6 +18,10 @@
             android:icon="@drawable/avd_info"
             android:title="Hakkında" />
         <item
+            android:id="@+id/nav_updates"
+            android:icon="@drawable/ic_restore_modern"
+            android:title="Uygulama Güncellemeleri" />
+        <item
             android:id="@+id/nav_logout"
             android:icon="@drawable/ic_logout"
             android:title="Oturumu Kapat" />

@@ -1328,6 +1328,16 @@ class VehicleSummaryFragment : Fragment() {
         val currencyFormat = java.text.DecimalFormat("#,##0.00 ₺", java.text.DecimalFormatSymbols(java.util.Locale("tr", "TR")))
         binding.tvDetailAmountPrefix.text = "Gider Tutarı: "
         binding.tvDetailAmount.text = currencyFormat.format(expense.amount)
+        binding.tvDetailAmount.setOnClickListener {
+            val amountText = binding.tvDetailAmount.text?.toString() ?: ""
+            val cleanAmountText = amountText.replace(Regex("[^0-9,.\\-]"), "").trim()
+            if (cleanAmountText.isNotEmpty()) {
+                val clipboard = requireContext().getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                val clip = android.content.ClipData.newPlainText("Tutar", cleanAmountText)
+                clipboard.setPrimaryClip(clip)
+                requireContext().showCustomToast("Tutar panoya kopyalandı: $cleanAmountText")
+            }
+        }
         binding.ivDetailAmountIcon.imageTintList = android.content.res.ColorStateList.valueOf(greenColor)
 
         val sdf = java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale("tr", "TR"))

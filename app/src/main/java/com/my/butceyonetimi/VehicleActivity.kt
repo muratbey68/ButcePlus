@@ -136,6 +136,13 @@ class VehicleActivity : AppCompatActivity() {
                     startActivity(intent)
                     finish()
                 }
+                R.id.nav_updates -> {
+                    val intent = Intent(this, MainActivity::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                    intent.putExtra("SHOW_UPDATE_DIALOG", true)
+                    startActivity(intent)
+                    finish()
+                }
                 R.id.nav_logout -> {
                     val intent = Intent(this, MainActivity::class.java)
                     intent.flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
@@ -315,12 +322,14 @@ class VehicleActivity : AppCompatActivity() {
         val ivProfile = headerView.findViewById<android.widget.ImageView>(R.id.iv_user_photo)
         val tvAppVersion = headerView.findViewById<android.widget.TextView>(R.id.tv_app_version)
         
-        val versionName = try {
-            packageManager.getPackageInfo(packageName, 0).versionName
+        val (versionName, versionCode) = try {
+            val pInfo = packageManager.getPackageInfo(packageName, 0)
+            val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pInfo.longVersionCode else pInfo.versionCode.toLong()
+            Pair(pInfo.versionName ?: "1.0.0", code)
         } catch (e: Exception) {
-            "?"
+            Pair("?", 0L)
         }
-        tvAppVersion?.text = "Uygulama Sürümü: $versionName"
+        tvAppVersion?.text = "Sürüm: v$versionName (Build $versionCode)"
 
         val prefs = getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE)
         val name = prefs.getString(Constants.KEY_USER_NAME, "Misafir Kullanıcı")

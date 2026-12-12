@@ -6,6 +6,19 @@ plugins {
     id 'com.google.firebase.crashlytics'
 }
 
+def baseVersionCode = 60
+def getGitCommitCount = { ->
+    try {
+        def process = 'git rev-list --count HEAD'.execute(null, rootProject.projectDir)
+        process.waitFor()
+        def count = process.text.trim().toInteger()
+        return count > 0 ? count : 1
+    } catch (Exception ignore) {
+        return 1
+    }
+}
+def currentVersionCode = baseVersionCode + getGitCommitCount() - 1
+
 android {
     namespace = 'com.my.butceyonetimi'
     compileSdk = 35
@@ -14,8 +27,8 @@ android {
         applicationId = "com.my.butceyonetimi"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.68"
+        versionCode = currentVersionCode
+        versionName = "1.0.${currentVersionCode}"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -105,24 +118,36 @@ dependencies {
 
 apply plugin: 'com.google.gms.google-services'
 
-// Tailscale APK Otomatik Gönderim Görevi
+// Tailscale APK Otomatik Gönderim ve GitHub Push Görevi
 tasks.register('sendApkToTailscale', Exec) {
     group = "delivery"
-    description = "Debug APK dosyasını Tailscale üzerinden xiaomi-13t-pro cihazına gönderir."
+    description = "Debug APK dosyasını Tailscale üzerinden gönderir ve GitHub'a push yapar."
 
     // APK dosyasının yolu
     def apkPath = "${buildDir}/outputs/apk/debug/app-debug.apk"
 
-    // Windows üzerinde PowerShell kullanarak tailscale komutunu çalıştırır
+    // Windows üzerinde PowerShell kullanarak tailscale ve git komutlarını çalıştırır
     commandLine 'powershell', '-Command', """
         if (Test-Path '$apkPath') {
             Write-Host 'APK gonderiliyor: xiaomi-13t-pro...' -ForegroundColor Cyan
             tailscale file cp '$apkPath' 'xiaomi-13t-pro:'
             if (\$LASTEXITCODE -eq 0) {
-                Write-Host 'Basariyla gonderildi!' -ForegroundColor Green
+                Write-Host 'Tailscale ile basariyla gonderildi!' -ForegroundColor Green
             }
         } else {
             Write-Warning 'APK dosyasi bulunamadi: $apkPath'
+        }
+
+        Write-Host 'GitHub reposuna otomatik push yapiliyor...' -ForegroundColor Cyan
+        git add .
+        git add -f app/build/outputs/apk/debug/app-debug.apk
+        \$dateStr = Get-Date -Format 'yyyy-MM-dd HH:mm'
+        try {
+            git commit -m "Auto-update build and APK: \$dateStr"
+        } catch {}
+        git push origin main
+        if (\$LASTEXITCODE -eq 0) {
+            Write-Host 'GitHub a basariyla push edildi!' -ForegroundColor Green
         }
     """
 

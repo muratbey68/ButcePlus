@@ -74,10 +74,15 @@
 
                 <!-- Ödeme Tutarı -->
                 <LinearLayout
+                    android:id="@+id/layout_detail_amount"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackground"
+                    android:paddingVertical="4dp">
                     <ImageView
                         android:id="@+id/iv_detail_amount_icon"
                         android:layout_width="16dp"

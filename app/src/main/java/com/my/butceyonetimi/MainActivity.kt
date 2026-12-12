@@ -4,7 +4,10 @@ import android.Manifest
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.content.pm.PackageManager
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import android.os.Build
 import android.os.Bundle
 import android.annotation.SuppressLint
@@ -932,6 +935,10 @@ class MainActivity : AppCompatActivity() {
                     navController.navigate(R.id.aboutFragment)
 
         }
+                R.id.nav_updates -> {
+                    showAppUpdateInfoDialog()
+
+        }
                 R.id.nav_logout -> {
                     if (isGuest) {
                         // Misafir modunda "Oturum Aç" → Login ekranına yönlendir
@@ -1057,6 +1064,10 @@ class MainActivity : AppCompatActivity() {
             }
             if (it.getBooleanExtra("DO_LOGOUT", false)) {
                 showLogoutConfirmationDialog()
+            }
+            if (it.getBooleanExtra("SHOW_UPDATE_DIALOG", false)) {
+                showAppUpdateInfoDialog()
+                it.removeExtra("SHOW_UPDATE_DIALOG")
             }
             if (it.action == Constants.ACTION_SHOW_INVITATION) {
 
@@ -1405,14 +1416,14 @@ class MainActivity : AppCompatActivity() {
         val tvRateGbp = headerView.findViewById<TextView>(R.id.tv_rate_gbp)
         val tvAppVersion = headerView.findViewById<TextView>(R.id.tv_app_version)
 
-        val versionName = try {
-            packageManager.getPackageInfo(packageName, 0).versionName
-
+        val (versionName, versionCode) = try {
+            val pInfo = packageManager.getPackageInfo(packageName, 0)
+            val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pInfo.longVersionCode else pInfo.versionCode.toLong()
+            Pair(pInfo.versionName ?: "1.0.0", code)
         } catch (e: Exception) {
-            "?"
-
+            Pair("?", 0L)
         }
-        tvAppVersion?.text = "Uygulama Sürümü: $versionName"
+        tvAppVersion?.text = "Sürüm: v$versionName (Build $versionCode)"
 
         // Profil bilgilerini SharedViewModel üzerinden izle
         sharedViewModel.userProfile.observe(this) { profile ->
@@ -2149,6 +2160,98 @@ class MainActivity : AppCompatActivity() {
         // Kılavuz bittiğinde başlangıç ekranına (Income) dön
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navHostFragment.navController.navigate(R.id.incomeFragment)
+    }
+
+    internal fun showAppUpdateInfoDialog() {
+        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_app_update_info, null)
+        val dialog = AlertDialog.Builder(this).setView(dialogView).create()
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        val (versionName, versionCode) = try {
+            val pInfo = packageManager.getPackageInfo(packageName, 0)
+            val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pInfo.longVersionCode else pInfo.versionCode.toLong()
+            Pair(pInfo.versionName ?: "1.0.0", code)
+        } catch (e: Exception) {
+            Pair("?", 0L)
+        }
+
+        dialogView.findViewById<TextView>(R.id.tv_current_version_info).text = "Mevcut Sürüm: v$versionName (Build $versionCode)"
+
+        dialogView.findViewById<MaterialButton>(R.id.btn_dialog_check_updates).setOnClickListener {
+            dialog.dismiss()
+            checkForUpdates()
+        }
+
+        dialogView.findViewById<MaterialButton>(R.id.btn_dialog_close_updates).setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
+    }
+
+    internal fun checkForUpdates() {
+        showCustomToast("Güncellemeler kontrol ediliyor...")
+        lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                val url = java.net.URL("https://api.github.com/repos/muratbey68/ButcePlus/tags")
+                val connection = url.openConnection() as java.net.HttpURLConnection
+                connection.requestMethod = "GET"
+                connection.setRequestProperty("Accept", "application/vnd.github.v3+json")
+                
+                if (connection.responseCode == 200) {
+                    val reader = java.io.BufferedReader(java.io.InputStreamReader(connection.inputStream))
+                    val response = StringBuilder()
+                    var line: String?
+                    while (reader.readLine().also { line = reader.readLine() } != null) {
+                        response.append(line)
+                    }
+                    reader.close()
+                    
+                    val jsonStr = response.toString()
+                    val nameTag = "\"name\":\""
+                    val startIndex = jsonStr.indexOf(nameTag)
+                    if (startIndex != -1) {
+                        val endIndex = jsonStr.indexOf("\"", startIndex + nameTag.length)
+                        if (endIndex != -1) {
+                            val latestTag = jsonStr.substring(startIndex + nameTag.length, endIndex)
+                            val latestNum = latestTag.replace(Regex("[^0-9]"), "").toIntOrNull() ?: 0
+                            
+                            val (currentVersionName, currentCode) = try {
+                                val pInfo = packageManager.getPackageInfo(packageName, 0)
+                                val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pInfo.longVersionCode else pInfo.versionCode.toLong()
+                                Pair(pInfo.versionName ?: "1.0.0", code)
+                            } catch (e: Exception) { Pair("1.0.0", 0L) }
+                            
+                            val currentNum = currentVersionName.replace(Regex("[^0-9]"), "").toIntOrNull() ?: currentCode.toInt()
+
+                            withContext(Dispatchers.Main) {
+                                if (latestNum > currentNum) {
+                                    AlertDialog.Builder(this@MainActivity)
+                                        .setTitle("🚀 Yeni Güncelleme Yayında ($latestTag)")
+                                        .setMessage("Bütçe Plus uygulamasının yeni bir sürümü yayınlandı! İndirmek ve yeni özellikleri kullanmak ister misiniz?")
+                                        .setPositiveButton("İndir ve Yükle") { _, _ ->
+                                            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/muratbey68/ButcePlus/releases"))
+                                            startActivity(browserIntent)
+                                        }
+                                        .setNegativeButton("Daha Sonra", null)
+                                        .show()
+                                } else {
+                                    showCustomToast("Tebrikler, Bütçe Plus uygulamanız en son sürümde! (v$currentVersionName)")
+                                }
+                            }
+                            return@launch
+                        }
+                    }
+                }
+                withContext(Dispatchers.Main) {
+                    showCustomToast("Güncelleme kontrol edildi. En son sürümü kullanıyorsunuz.")
+                }
+            } catch (e: Exception) {
+                withContext(Dispatchers.Main) {
+                    showCustomToast("Güncelleme kontrol edilemedi. Lütfen internet bağlantınızı kontrol edin.")
+                }
+            }
+        }
     }
 
     private fun observeUnreadNotifications() {
