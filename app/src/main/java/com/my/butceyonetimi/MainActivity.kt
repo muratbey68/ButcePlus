@@ -337,7 +337,19 @@ class MainActivity : AppCompatActivity() {
                 "${amountDf.format(latestPayment.amount)} ${latestPayment.currencyCode}"
             }
             dialogView.findViewById<TextView>(R.id.tv_detail_amount_prefix).text = "Ödeme Tutarı: "
-            dialogView.findViewById<TextView>(R.id.tv_detail_amount).text = amountStr
+            val tvDetailAmount = dialogView.findViewById<TextView>(R.id.tv_detail_amount)
+            tvDetailAmount.text = amountStr
+            val layoutDetailAmount = dialogView.findViewById<View>(R.id.layout_detail_amount) ?: tvDetailAmount
+            layoutDetailAmount.setOnClickListener {
+                val amountText = tvDetailAmount.text?.toString() ?: ""
+                val cleanAmountText = amountText.replace(Regex("[^0-9,.\\-]"), "").trim()
+                if (cleanAmountText.isNotEmpty()) {
+                    val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                    val clip = android.content.ClipData.newPlainText("Tutar", cleanAmountText)
+                    clipboard.setPrimaryClip(clip)
+                    showCustomToast("Tutar panoya kopyalandı: $cleanAmountText")
+                }
+            }
 
             val tvAmountTry = dialogView.findViewById<TextView>(R.id.tv_detail_amount_try)
             if (latestPayment.currencyCode != "TRY" && tvAmountTry != null) {
